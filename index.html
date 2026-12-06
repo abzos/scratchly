@@ -6,7 +6,7 @@
 <title>Scratchly: Close Empty Solana Token Accounts, Reclaim SOL</title>
 <meta name="description" content="Solana wallet cleaner. Close empty token accounts and get the locked SOL back. Non-custodial, simulated before you sign, real-time stats, free wallet check.">
 <link rel="canonical" href="https://app.scratchly.cfd/">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="noindex,nofollow"><script>(function(){if(location.hostname==="app.scratchly.cfd"&&!/(^|; )scr_s=/.test(document.cookie)){location.replace("https://scratchly.cfd/")}})();</script><script>try{var t=localStorage.getItem("scr_theme")||"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="author" content="Scratchly">
 <meta name="theme-color" content="#06060D">
 <meta property="og:site_name" content="Scratchly"><meta property="og:url" content="https://app.scratchly.cfd/"><meta property="og:title" content="Scratchly - Close empty Solana token accounts and reclaim SOL">
@@ -18,332 +18,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Scratchly", "url": "https://app.scratchly.cfd/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Non-custodial Solana wallet cleaner that closes empty token accounts and returns the locked SOL.", "image": "https://app.scratchly.cfd/og.png", "browserRequirements": "Requires a Solana wallet such as Phantom, Solflare or Backpack"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Scratchly", "url": "https://app.scratchly.cfd/", "logo": "https://app.scratchly.cfd/logo.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Scratchly touch my funds?", "acceptedAnswer": {"@type": "Answer", "text": "No. It never has your keys. Every transaction is built in your browser and signed in your own wallet, and you can read what you sign before approving."}}, {"@type": "Question", "name": "What is rent?", "acceptedAnswer": {"@type": "Answer", "text": "Every token account on Solana locks a small deposit of SOL, about 0.00204. When an empty account is closed, the deposit returns to you."}}, {"@type": "Question", "name": "Will it close accounts that hold tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Never by default. Only empty accounts are selected. Tokens with a balance can be burned and closed only if you pick them yourself in Advanced."}}, {"@type": "Question", "name": "How does Scratchly make money?", "acceptedAnswer": {"@type": "Answer", "text": "It takes a small fee from the SOL that is released when accounts are closed. The exact amount is always shown in the summary before you sign. Details are in the whitepaper."}}, {"@type": "Question", "name": "My wallet shows a warning. What now?", "acceptedAnswer": {"@type": "Answer", "text": "New sites are sometimes flagged until wallets review them. Check that the address is app.scratchly.cfd and that the prompt matches the summary on screen. If anything differs, do not approve."}}, {"@type": "Question", "name": "Where do the live stats come from?", "acceptedAnswer": {"@type": "Answer", "text": "They follow Scratchly transactions on Solana in real time. Your browser listens to the network directly, on top of a baseline that is refreshed every few minutes."}}]}</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#06060D;--s1:#0C0B1D;--s2:#12112B;--line:#25234B;--line2:#37336E;--tx:#F2F4FF;--mut:#98A1C8;--dim:#6E77A0;--v:#8B6CFF;--c:#2DE2E6;--ok:#4ADE9A;--bad:#FF6B8B;--warn:#FFB86B;
---grad:linear-gradient(100deg,#8B6CFF,#2DE2E6);--disp:"Sora",Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:128px}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden;padding-top:env(safe-area-inset-top)}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 85% -8%,rgba(139,108,255,.30),transparent 62%),radial-gradient(760px 520px at -8% 38%,rgba(45,226,230,.11),transparent 62%),var(--bg)}
-.bg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(139,108,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(139,108,255,.06) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 25%,transparent 78%)}
-.bg:after{content:"";position:absolute;inset:0;opacity:.045;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
-/* nav */
-.nav{position:sticky;top:0;z-index:40;background:rgba(6,6,13,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(37,35,75,.7)}
-.nav>.wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--disp);letter-spacing:-.4px}
-.brand img{width:34px;height:34px;border-radius:50%}
-.links{display:none;gap:26px;color:var(--mut);font-size:14px;font-weight:500}
-.links a:hover{color:#fff}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 15px Inter,sans-serif;border-radius:12px;padding:13px 22px;transition:transform .12s,box-shadow .2s,border-color .2s,background .2s}
-.btn:active{transform:scale(.98)}
-.btn.pri{background:var(--grad);color:#05050C;box-shadow:0 8px 28px rgba(139,108,255,.32)}
-.btn.pri:hover{box-shadow:0 10px 36px rgba(45,226,230,.32)}
-.btn.sec{background:rgba(255,255,255,.04);color:#fff;border:1px solid var(--line2)}
-.btn.sec:hover{border-color:var(--v)}
-.btn.sm{padding:9px 15px;font-size:13px;border-radius:10px}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-/* rail */
-.rail{border-bottom:1px solid rgba(37,35,75,.55);background:rgba(10,9,24,.6)}
-.rail-in{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;max-width:1180px;margin:0 auto}
-.rail-in::-webkit-scrollbar{display:none}
-.ri{flex:none;display:flex;align-items:baseline;gap:8px;padding:10px 18px;border-right:1px solid rgba(37,35,75,.55);font-size:13px;white-space:nowrap}
-.ri:first-child{padding-left:20px}
-.ri small{color:var(--dim);font-size:12px}
-.ri b{font:600 13px var(--mono);color:#fff}
-.up{color:var(--ok)!important}.down{color:var(--bad)!important}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 0 0 rgba(74,222,154,.6);animation:pulse 2s infinite}
-.dot.off{background:var(--dim);animation:none;box-shadow:none}
-@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(74,222,154,0)}100%{box-shadow:0 0 0 0 rgba(74,222,154,0)}}
-/* top */
-.top{display:grid;gap:18px;padding:30px 20px 24px;grid-template-areas:"intro" "console" "bento"}
-.intro{grid-area:intro}
-.intro h1{font:700 clamp(32px,7.2vw,58px)/1.04 var(--disp);letter-spacing:-.035em;max-width:16ch}
-.lead{margin-top:14px;color:var(--mut);font-size:16.5px;max-width:52ch}
-.console{grid-area:console}
-.bento{grid-area:bento;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
-.glass{position:relative;background:linear-gradient(180deg,rgba(20,18,48,.78),rgba(12,11,29,.78));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px}
-.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,rgba(139,108,255,.55),rgba(37,35,75,.5) 38%,rgba(37,35,75,.5) 62%,rgba(45,226,230,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.tile{padding:18px 18px 16px;min-width:0}
-.tile .k{font-size:12.5px;color:var(--dim);font-weight:500}
-.tile .v{font:700 clamp(24px,5.4vw,34px)/1.1 var(--disp);letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
-.tile .s{font-size:12.5px;color:var(--mut);margin-top:6px}
-.tile.w2{grid-column:span 2}
-.t-total .v{font-size:clamp(38px,9vw,60px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em}
-.live{display:inline-flex;align-items:center;font:500 11.5px Inter;color:var(--ok);margin-left:8px}
-.chg{font:600 13px var(--mono);margin-left:8px}
-.t-price .v{display:flex;align-items:baseline;flex-wrap:wrap}
-.mini{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--mut)}
-.mini b{font:600 12.5px var(--mono);color:#fff;margin-left:4px}
-.lnk{color:var(--c);font-size:12.5px;font-weight:500}
-.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
-.kv span{font-size:12.5px;color:var(--mut)}
-.kv b{font:600 15px var(--mono)}
-.feed .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
-.feed .row:first-of-type{border-top:0}
-.feed .av{flex:none;width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#05050C;font:700 11px var(--mono)}
-.feed .r{margin-left:auto;text-align:right}
-.feed .r b{display:block;font:600 13px var(--mono);color:var(--ok)}
-.feed .r small{color:var(--dim);font-size:11.5px}
-.empty{padding:20px 0;color:var(--dim);font-size:13.5px}
-/* console */
-.panel{padding:22px;border-radius:26px}
-.panel .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.panel h2{font:700 20px var(--disp);letter-spacing:-.02em}
-.muted{color:var(--mut)}.dim{color:var(--dim)}
-.center{text-align:center}
-.stack{display:grid;gap:14px}
-.big{font:700 clamp(40px,10vw,58px)/1 var(--disp);letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.row2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
-.row2 b{font:600 14.5px var(--mono)}
-.row2.total{font-size:16px}
-.chip{display:inline-flex;align-items:center;background:#08081A;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:500 12.5px var(--mono);color:var(--mut)}
-.badge{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;background:rgba(139,108,255,.18);color:#CBBBFF}
-.badge.t2{background:rgba(45,226,230,.16);color:#8DF3F5}
-.spin{width:32px;height:32px;border:3px solid var(--line);border-top-color:var(--c);border-radius:50%;animation:s .9s linear infinite;margin:0 auto 12px}
-@keyframes s{to{transform:rotate(360deg)}}
-.adv{margin-top:16px;border-radius:16px;background:linear-gradient(#0A0A1C,#0A0A1C) padding-box,linear-gradient(120deg,rgba(139,108,255,.7),rgba(45,226,230,.45)) border-box;border:1px solid transparent}
-.adv summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px;list-style:none;-webkit-tap-highlight-color:transparent}
-.adv summary::-webkit-details-marker{display:none}
-.advIcon{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#FF8A5C,#FF4F8B);display:grid;place-items:center}
-.advTxt{flex:1;min-width:0}.advTxt b{display:block;font-size:15px}.advTxt small{color:var(--mut);font-size:12.5px;line-height:1.3;display:block}
-.advBadge{flex:none;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:rgba(139,108,255,.2);color:#CBBBFF;font:600 12.5px var(--mono);display:grid;place-items:center}
-.chev{flex:none;transition:transform .25s;color:var(--mut)}
-.adv[open] .chev{transform:rotate(180deg)}
-.advBody{padding:0 14px 14px}
-.warn{font-size:12.5px;color:#FFC38A;background:rgba(255,160,70,.08);border:1px solid rgba(255,160,70,.25);border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.tok{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
-.tok input{width:19px;height:19px;accent-color:#8B6CFF;flex:none}
-.tok .mint{font-family:var(--mono);color:var(--mut);font-size:13px}
-.tok .amt{margin-left:auto;font:600 13px var(--mono);text-align:right}
-.err{color:var(--bad);font-size:13.5px;margin-top:10px}.ok{color:var(--ok)}
-.txlink{display:block;font:500 12.5px var(--mono);color:var(--c);margin-top:6px;word-break:break-all}
-.links-row{display:flex;gap:10px;flex-wrap:wrap}
-/* sections */
-section.s{padding:44px 0}
-h2.sec{font:700 clamp(26px,4.6vw,40px)/1.1 var(--disp);letter-spacing:-.03em}
-.sub{color:var(--mut);margin-top:10px;max-width:60ch}
-.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-/* tiers + calc */
-.tiers{display:grid;gap:12px;margin-top:22px}
-.tier{padding:22px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-.tier.on{border-color:var(--v);box-shadow:0 0 0 1px var(--v),0 18px 50px rgba(139,108,255,.22)}
-.tier h3{font-size:15px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px}
-.tier .pct{font:700 52px/1 var(--disp);letter-spacing:-.05em;margin:10px 0 8px}
-.tier .pct.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tier p{font-size:13.5px;color:var(--mut)}
-.calc{margin-top:14px;padding:22px;border-radius:22px}
-.calc .top2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.calc input[type=range]{width:100%;margin:16px 0 6px;accent-color:#8B6CFF}
-.calc .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.calc .c{background:#08081A;border:1px solid var(--line);border-radius:14px;padding:12px}
-.calc .c small{display:block;color:var(--dim);font-size:11.5px}
-.calc .c b{display:block;font:600 14px var(--mono);margin-top:2px}
-.calc .c em{font-style:normal;font-size:11.5px;color:var(--mut)}
-/* token */
-.pxgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-.px{background:#08081A;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.px small{color:var(--dim);font-size:12px}.px b{display:block;font:600 16px var(--mono);margin-top:2px}
-.chart{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);height:360px;background:#08081A}
-.chart iframe{width:100%;height:100%;border:0}
-.soon{margin:12px 0;padding:14px 16px;border-radius:14px;border:1px dashed var(--line2);color:var(--mut);font-size:14px;display:flex;gap:10px;align-items:center}
-.addr{font:500 12.5px var(--mono);word-break:break-all;color:#C9D0F0;background:#08081A;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
-/* whitepaper */
-.wp{margin-top:22px;padding:0;border-radius:24px;overflow:hidden}
-.wp-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 22px 18px;border-bottom:1px solid var(--line)}
-.wp-top .t{font:700 20px var(--disp);letter-spacing:-.02em}
-.wp-top .m{color:var(--dim);font-size:13px;margin-top:2px}
-.wp-body{display:grid}
-.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 22px;border-bottom:1px solid var(--line);scrollbar-width:none}
-.toc::-webkit-scrollbar{display:none}
-.toc a{flex:none;font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
-.toc a:hover,.toc a.on{color:#fff;border-color:var(--v)}
-.doc{padding:24px 22px 30px;max-height:none}
-.doc h3{font:700 22px/1.2 var(--disp);letter-spacing:-.02em;margin:34px 0 12px;scroll-margin-top:90px}
-.doc h3:first-child{margin-top:0}
-.doc h4{font:600 15px Inter;margin:18px 0 6px;color:#fff}
-.doc p{color:#C6CCEA;margin:10px 0;max-width:72ch;font-size:15.5px;line-height:1.7}
-.doc ul,.doc ol{margin:10px 0 10px 20px;color:#C6CCEA;max-width:72ch;font-size:15.5px;line-height:1.65}
-.doc li{margin:6px 0}
-.doc b,.doc strong{color:#fff;font-weight:600}
-.doc code{font:500 13px var(--mono);background:#0A0A1C;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-.doc .note{margin:16px 0;padding:14px 16px;border-left:3px solid var(--v);background:rgba(139,108,255,.08);border-radius:0 12px 12px 0;color:#D8DCF5;font-size:14.5px;max-width:72ch}
-.doc table{width:100%;max-width:72ch;border-collapse:collapse;margin:14px 0;font-size:14.5px}
-.doc th,.doc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-.doc th{color:var(--dim);font-weight:500;font-size:12.5px}
-.doc td.n{font-family:var(--mono)}
-/* roadmap */
-.rm{margin-top:22px;display:grid;gap:12px}
-.rm .head{display:none}
-.rm .track{border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025);overflow:hidden}
-.rm .tn{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
-.rm .tn i{flex:none;width:36px;height:36px;border-radius:11px;background:rgba(139,108,255,.16);display:grid;place-items:center;font-style:normal}
-.rm .tn b{display:block;font:600 16px var(--disp)}.rm .tn small{color:var(--dim);font-size:12.5px}
-.rm .cell{padding:14px 18px;border-bottom:1px solid var(--line)}
-.rm .cell:last-child{border-bottom:0}
-.rm .cell:before{content:attr(data-p);display:block;font:600 12px var(--mono);color:var(--dim);margin-bottom:8px}
-.rm ul{list-style:none;display:grid;gap:9px}
-.rm li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#D0D5F0;line-height:1.45}
-.rm li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-top:6px;background:var(--dim)}
-.rm li.live:before{background:var(--ok);box-shadow:0 0 8px rgba(74,222,154,.7)}
-.rm li.build:before{background:var(--c)}
-.rm li.plan:before{background:var(--v)}
-.rm li small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--mut)}
-.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
-/* faq + footer */
-.faq{display:grid;gap:8px;margin-top:20px}
-details.q{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:15px 18px}
-details.q summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px;font-size:15px}
-details.q summary::-webkit-details-marker{display:none}
-details.q summary:after{content:"+";color:var(--c);font-size:20px;line-height:1}
-details.q[open] summary:after{content:"-"}
-details.q p{color:var(--mut);margin-top:10px;font-size:14.5px}
-footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:24px;color:var(--dim);font-size:12.5px}
-footer .brand{margin-bottom:10px;color:#fff}
-.cf{position:fixed;top:-12px;width:9px;height:13px;border-radius:2px;z-index:99;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
-[hidden]{display:none!important}
-@media(min-width:760px){
- .tiers{grid-template-columns:repeat(3,1fr)}
- .pxgrid{grid-template-columns:repeat(4,1fr)}
- .rm .head{display:grid;grid-template-columns:220px repeat(3,1fr);gap:0;padding:0 0 8px;color:var(--dim);font:600 12px var(--mono)}
- .rm .head span{padding:0 18px}
- .rm .track{display:grid;grid-template-columns:220px repeat(3,1fr)}
- .rm .tn{border-bottom:0;border-right:1px solid var(--line);align-items:flex-start;flex-direction:column;gap:8px}
- .rm .cell{border-bottom:0;border-right:1px solid var(--line)}.rm .cell:last-child{border-right:0}
- .rm .cell:before{display:none}
-}
-@media(min-width:1000px){
- .links{display:flex}
- .top{grid-template-columns:minmax(0,1.3fr) minmax(380px,.78fr);grid-template-areas:"intro console" "bento console";gap:20px 28px;padding-top:44px;align-items:start}
- .console{position:sticky;top:84px}
- .bento{grid-template-columns:repeat(4,1fr)}
- .tile.w2{grid-column:span 2}.tile.r2{grid-row:span 2}
- .wp-body{grid-template-columns:230px 1fr}
- .toc{flex-direction:column;overflow:visible;border-bottom:0;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px)}
- .toc a{border:0;border-radius:8px;padding:8px 10px;white-space:normal}
- .doc{padding:30px 36px 40px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* whitepaper kartya + olvasonezet */
-.wpcard{padding:24px;border-radius:24px}
-.wpc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.wpc-grid{display:grid;gap:10px;margin-top:20px}
-.kp{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);transition:border-color .2s,transform .15s}
-.kp:hover{border-color:var(--v)}.kp:active{transform:scale(.99)}.kp:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-.kp small{display:block;color:var(--dim);font-size:12px;font-weight:500}
-.kp b{display:block;font:600 17px var(--disp);margin:4px 0;letter-spacing:-.02em}
-.kp span{display:block;color:var(--mut);font-size:13.5px;line-height:1.45}
-.reader{position:fixed;inset:0;z-index:90;background:rgba(4,4,10,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-y:auto;overscroll-behavior:contain}
-.reader-in{max-width:1080px;margin:0 auto;min-height:100%;background:var(--s1);border-left:1px solid var(--line);border-right:1px solid var(--line)}
-.reader-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:rgba(12,11,29,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.reader-bar b{display:block;font:700 16px var(--disp)}.reader-bar small{color:var(--dim);font-size:12px}
-.reader .toc{position:static;top:auto}
-@media(min-width:760px){.wpc-grid{grid-template-columns:repeat(4,1fr)}}
-@media(min-width:1000px){.reader .toc{position:sticky;top:64px}}
-
-.kp b span{display:inline;color:inherit;font-size:inherit;line-height:inherit}
-
-/* prioritas, advanced eszkozok, verify, dev */
-.prio{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:13.5px}
-.seg{display:inline-flex;background:#08081A;border:1px solid var(--line);border-radius:10px;padding:3px}
-.seg button{border:0;background:transparent;color:var(--mut);font:600 13px Inter;padding:7px 14px;border-radius:8px;cursor:pointer}
-.seg button.on{background:var(--grad);color:#05050C}
-.advtools{display:flex;gap:8px;margin:6px 0}
-.tok .amt small{display:block;font:500 11.5px Inter;color:var(--dim);margin-top:1px}
-.tok .amt small.hv{color:var(--warn)}.tok .amt small.dust{color:var(--ok)}
-.vgrid{display:grid;gap:12px;margin-top:20px}
-.vcard{padding:22px;border-radius:22px}
-.vcard h3{font:600 17px var(--disp);letter-spacing:-.02em;margin-bottom:10px}
-.prog{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
-.prog:first-of-type{border-top:0}
-.prog b{font-size:14.5px}.prog small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}
-.prog code{font:500 12px var(--mono);color:#C9D0F0;word-break:break-all;background:#08081A;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
-.prog .btn{justify-self:start}
-.vsteps{margin-left:20px;color:#C6CCEA;font-size:14.5px;line-height:1.6}.vsteps li{margin:8px 0}
-.cl{display:grid;gap:16px}
-.clr{display:grid;grid-template-columns:76px 1fr;gap:12px}
-.clr .d b{display:block;font:600 14px var(--mono);color:#fff}.clr .d small{color:var(--dim);font-size:12px}
-.clr ul{list-style:none;display:grid;gap:5px;font-size:14px;color:#D0D5F0}
-.clr li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--v);margin-right:9px;vertical-align:middle}
-@media(min-width:900px){.vgrid{grid-template-columns:1fr 1fr}}
-
-/* wallet check */
-.chkrow{display:flex;gap:8px;margin-top:10px}
-.chkrow input{flex:1;min-width:0;background:#08081A;border:1px solid var(--line2);border-radius:10px;color:#fff;font:500 13px var(--mono);padding:11px 12px}
-.chkrow input::placeholder{color:var(--dim);font-family:Inter}
-.chkrow input:focus{outline:2px solid var(--c);outline-offset:1px}
-.chkmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
-.lnk{background:none;border:0;cursor:pointer;font-family:inherit}
-.chk{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.chk-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.chk-big{font:700 30px/1.1 var(--disp);letter-spacing:-.03em;margin:8px 0 2px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* guide oldalak + learn kartyak */
-.gcards{display:grid;gap:12px;margin-top:20px}
-.gcard{display:block;padding:20px;border-radius:20px}
-.gcard h2,.gcard h3{font:600 17px/1.3 var(--disp);letter-spacing:-.02em;margin:0 0 6px}
-.gcard p{color:var(--mut);font-size:14px;line-height:1.5}
-.gcard span{display:inline-block;margin-top:10px;color:var(--c);font-size:13px;font-weight:600}
-.gcard:hover{transform:translateY(-2px)}
-.guide{max-width:780px;padding-top:30px;padding-bottom:30px}
-.guide h1{font:700 clamp(28px,6vw,42px)/1.1 var(--disp);letter-spacing:-.03em;margin:10px 0 12px}
-.guide .lede{color:#C6CCEA;font-size:17px;line-height:1.6}
-.guide .upd{color:var(--dim);font-size:12.5px;margin:8px 0 18px}
-.guide h2{font:700 23px/1.2 var(--disp);letter-spacing:-.02em;margin:30px 0 10px}
-.guide h3{font:600 16px Inter;margin:16px 0 4px}
-.guide p,.guide li{color:#C6CCEA;font-size:16px;line-height:1.7}
-.guide p{margin:10px 0}.guide ul,.guide ol{margin:10px 0 10px 22px}.guide li{margin:6px 0}
-.guide b{color:#fff;font-weight:600}
-.guide a{color:var(--c);text-decoration:underline;text-underline-offset:3px}
-.guide .btn{text-decoration:none}.guide .btn.pri{color:#05050C}.guide .btn.sec{color:#fff}
-.guide code{font:500 13.5px var(--mono);background:#0A0A1C;border:1px solid var(--line);border-radius:6px;padding:2px 7px;word-break:break-word}
-.guide table{width:100%;max-width:520px;border-collapse:collapse;margin:14px 0;font-size:15px}
-.guide th,.guide td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}.guide th{color:var(--dim);font-weight:500;font-size:12.5px}.guide td.n{font-family:var(--mono)}
-.crumbs{font-size:13px;color:var(--dim)}.crumbs a{color:var(--mut);text-decoration:none}
-.cta{padding:24px;border-radius:22px;margin:34px 0}.cta h2{margin:0 0 6px}.cta p{margin:0 0 14px}
-.related ul{list-style:none;margin:10px 0 0;display:grid;gap:8px}.related li a{font-size:15.5px}
-footer a{color:var(--mut)}footer a:hover{color:#fff}
-@media(min-width:900px){.gcards{grid-template-columns:repeat(3,1fr)}}
-
-.guide a.gcard{color:inherit;text-decoration:none}.guide a.gcard h2,.guide a.gcard h3{color:#fff}.guide a.gcard p{color:var(--mut)}.guide a.gcard span{color:var(--c)}
-
-.note-beta{margin:14px 0;padding:12px 16px;border:1px solid rgba(255,184,107,.35);background:rgba(255,184,107,.07);border-radius:14px;color:#FFD9A8;font-size:14px;line-height:1.5}
-.rgrp{margin-top:20px}.rgh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.rgh h3{font:600 16px var(--disp);margin:0}
-.badge-beta{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:rgba(255,184,107,.16);color:#FFC98A;margin-left:8px;vertical-align:middle}
-
-/* fulek + frissitett megjelenes */
-.tabsbar{border-top:1px solid rgba(37,35,75,.5)}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:7px 0}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;color:var(--mut);font-size:14px;font-weight:500;white-space:nowrap;transition:color .15s,background .15s}
-.tab:hover{color:#fff;background:rgba(255,255,255,.05)}
-.tab.on{color:#fff;background:linear-gradient(180deg,rgba(139,108,255,.24),rgba(139,108,255,.10));box-shadow:inset 0 0 0 1px rgba(139,108,255,.5)}
-.tb{font-style:normal;font-size:10px;font-weight:700;color:#FFC98A;background:rgba(255,184,107,.16);border-radius:999px;padding:1px 6px}
-@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
-.console .glass:before{background:conic-gradient(from var(--a),rgba(139,108,255,.9),rgba(37,35,75,.4) 26%,rgba(45,226,230,.75) 52%,rgba(37,35,75,.4) 78%,rgba(139,108,255,.9));animation:spin 9s linear infinite}
-@keyframes spin{to{--a:360deg}}
-.tile:after,.gcard:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),rgba(139,108,255,.16),transparent 62%);opacity:0;transition:opacity .25s;pointer-events:none}
-.tile:hover:after,.gcard:hover:after{opacity:1}
-.panel{box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.02) inset}
-h2.sec{letter-spacing:-.035em}
-.btn.pri{background-size:160% 100%;transition:background-position .4s,transform .12s,box-shadow .2s}
-.btn.pri:hover{background-position:100% 0}
-
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="bg"></div>
 
-<header class="nav"><div class="wrap"><a class="brand" href="/"><img src="/logo.png" alt="Scratchly logo" width="34" height="34">scratchly</a><button class="btn pri sm" id="btnConnect" type="button">Connect wallet</button></div><div class="tabsbar"><div class="wrap"><nav class="tabs" aria-label="Main"><a class="tab on" href="/" aria-current="page">Cleaner</a><a class="tab" href="/recover">Recover<i class="tb">Beta</i></a><a class="tab" href="/#check">Check</a><a class="tab" href="/guides">Guides</a><a class="tab" href="/#verify">Verify</a><a class="tab" href="/#roadmap">Roadmap</a><a class="tab" href="/#whitepaper">Whitepaper</a></nav></div></div></header>
+<header class="nav"><div class="wrap"><a class="brand" href="/"><img src="/logo.png" alt="Scratchly logo" width="32" height="32">scratchly</a><div class="hright"><button class="tbtn" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg></button><button class="btn pri sm" id="btnConnect" type="button">Connect wallet</button></div></div><div class="tabsbar"><div class="wrap"><nav class="tabs" aria-label="Main"><a class="tab on" href="/" aria-current="page">Cleaner</a><a class="tab" href="/recover">Recover<i class="tb">Beta</i></a><a class="tab" href="/#check">Check</a><a class="tab" href="/guides">Guides</a><a class="tab" href="/verify">Verify</a><a class="tab" href="/roadmap">Roadmap</a><a class="tab" href="/whitepaper">Whitepaper</a></nav></div></div></header>
 <div class="rail"><div class="rail-in">
   <div class="ri"><span class="dot off" id="liveDot"></span><b id="liveState">connecting</b></div>
   <div class="ri"><small>Reclaimed</small><b id="rTotal">0 SOL</b></div>
@@ -376,7 +57,7 @@ h2.sec{letter-spacing:-.035em}
 
     <div id="stRes" hidden style="margin-top:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <span class="chip" id="chipAddr"></span><span class="muted" style="font-size:12.5px">Solana mainnet</span>
+        <span class="chip" id="chipAddr"></span>
       </div>
       <div class="center" style="margin:22px 0 18px">
         <div class="muted" style="font-size:13.5px">You can reclaim</div>
@@ -408,7 +89,7 @@ h2.sec{letter-spacing:-.035em}
           <label class="tok" style="margin-top:4px"><input type="checkbox" id="ack"><span style="font-size:13.5px">I understand that burning cannot be undone</span></label>
         </div>
       </details>
-      <div class="center" style="margin-top:14px"><button class="btn sec sm" id="btnRescan">Rescan</button> <button class="btn sec sm" id="btnDisc">Disconnect</button></div>
+      <div class="center" style="margin-top:14px"><button class="btn sec sm" id="btnRescan">Rescan</button> <button class="btn sec sm" id="btnDisc">Sign out</button></div>
     </div>
 
     <div id="stDone" class="center stack" hidden style="margin-top:14px">
@@ -430,72 +111,10 @@ h2.sec{letter-spacing:-.035em}
     <div class="tile glass"><div class="k">Wallets cleaned</div><div class="v" id="stWal">0</div></div>
     <div class="tile glass w2"><div class="k">How much is locked?</div>
       <div class="kv"><span><b id="calcNv" style="font-family:var(--mono);color:#fff">50</b> empty accounts</span><b id="calcOut">0.102 SOL</b></div>
-      <input type="range" id="calcN" min="1" max="300" value="50" aria-label="Number of empty accounts" style="width:100%;accent-color:#8B6CFF;margin-top:10px">
+      <input type="range" id="calcN" min="1" max="300" value="50" aria-label="Number of empty accounts" style="width:100%;accent-color:var(--acc);margin-top:10px">
       <div class="s" id="calcUsd">Each empty account locks about 0.00204 SOL.</div></div>
   </div>
 </div>
-
-<section class="s" id="verify"><div class="wrap">
-  <h2 class="sec">Verify what you sign</h2>
-  <p class="sub">Scratchly only ever uses four standard Solana programs. Compare them with your wallet prompt before you approve.</p>
-  <div class="vgrid">
-    <div class="glass vcard"><h3>Programs used</h3><div id="progList"></div></div>
-    <div class="glass vcard"><h3>Check it in four steps</h3>
-      <ol class="vsteps">
-        <li>Make sure the address bar says <b>app.scratchly.cfd</b>.</li>
-        <li>In your wallet prompt, check that every instruction belongs to the programs on the left.</li>
-        <li>Check that the only SOL transfer goes to the fee wallet below, and that it matches the fee shown in the summary.</li>
-        <li>If anything else appears, reject the request.</li>
-      </ol>
-      <div class="muted" style="font-size:13px;margin-top:14px">Fee wallet</div>
-      <div class="addr" id="feeAddr2"></div>
-      <div class="links-row" style="margin-top:12px" id="srcLink"><button class="btn sec sm" data-open="wp-security" type="button">Read the security model</button></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="s" id="roadmap"><div class="wrap">
-  <h2 class="sec">Roadmap</h2>
-  <p class="sub">Five tracks, three horizons. A statement of direction, not a promise of dates.</p>
-  <div class="rm"><div class="head"><span>Track</span><span>Now</span><span>Next</span><span>Later</span></div><div class="track"><div class="tn"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B9A6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></i><div><b>Product</b><small>What users can do</small></div></div><div class="cell" data-p="Now"><ul><li class="live">Empty account cleaner for Token and Token-2022</li><li class="build">Recover tool (beta): inactive stake, wrapped SOL, program buffers, lookup tables</li><li class="live">Advanced burn and close, opt-in per token</li><li class="live">Automatic harvest of withheld Token-2022 fees</li><li class="live">Market value and dust hints in Advanced</li><li class="live">Network priority option: Standard or Fast</li></ul></div><div class="cell" data-p="Next"><ul><li class="plan">NFT burn with metadata deposit recovery</li><li class="plan">Cleanup of empty NFT and edition accounts</li><li class="plan">More price sources for dust detection</li><li class="plan">Saved preferences</li></ul></div><div class="cell" data-p="Later"><ul><li class="plan">Read-only multi-wallet overview</li><li class="plan">Scheduled scans with reminders</li><li class="">Cleanup of other reclaimable Solana accounts</li></ul></div></div><div class="track"><div class="tn"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B9A6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.500-6 4 12 2.500-6H21"/></svg></i><div><b>Wallet health</b><small>Know your wallet</small></div></div><div class="cell" data-p="Now"><ul><li class="live">Check any wallet by address, read-only</li><li class="live">Rent calculator</li><li class="live">Plain health label: Clean, Tidy, Cluttered</li></ul></div><div class="cell" data-p="Next"><ul><li class="plan">Shareable wallet health report card</li><li class="plan">Flags for spam and risky tokens</li><li class="plan">Health history, stored locally in your browser</li></ul></div><div class="cell" data-p="Later"><ul><li class="">Alerts when new empty accounts appear</li><li class="">Hygiene tips tailored to the wallet</li></ul></div></div><div class="track"><div class="tn"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B9A6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><div><b>Security and trust</b><small>How we earn confidence</small></div></div><div class="cell" data-p="Now"><ul><li class="live">Transaction simulation before every signature</li><li class="live">Explicit compute budget on each transaction</li><li class="live">Single signer, fee shown before signing</li><li class="live">Verify panel listing every program used</li></ul></div><div class="cell" data-p="Next"><ul><li class="build">Wallet review requests to remove new-site warnings</li><li class="build">Source code publication and verification notes</li><li class="plan">Independent security review</li></ul></div><div class="cell" data-p="Later"><ul><li class="plan">Bug bounty program</li><li class="">Guided flow for hardware wallets</li></ul></div></div><div class="track"><div class="tn"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B9A6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6"/><path d="M16 5a3.500 3.500 0 010 6.500M18.500 14.500c2 .7 3 2.500 3.200 5.500"/></svg></i><div><b>Community and growth</b><small>How the project spreads</small></div></div><div class="cell" data-p="Now"><ul><li class="live">Real-time live counter on the site</li><li class="live">Share card after each clean</li><li class="live">Public changelog</li><li class="live">Embeddable live counter widget</li></ul></div><div class="cell" data-p="Next"><ul><li class="build">Launch campaign and educational posts</li><li class="plan">Community ambassadors</li></ul></div><div class="cell" data-p="Later"><ul><li class="">Localized versions of the app</li><li class="">Community-led translations and guides</li></ul></div></div><div class="track"><div class="tn"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B9A6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="6" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="M8.300 11l7.400-4M8.300 13l7.400 4"/></svg></i><div><b>Ecosystem</b><small>Where Scratchly connects</small></div></div><div class="cell" data-p="Now"><ul><li class="live">Works with Phantom, Solflare and Backpack</li><li class="live">Public read-only stats JSON</li></ul></div><div class="cell" data-p="Next"><ul><li class="plan">Embeddable Clean wallet widget for other dapps</li><li class="plan">Wallet and analytics integrations</li></ul></div><div class="cell" data-p="Later"><ul><li class="">Hygiene tools for other networks, such as approval revokes on EVM chains</li></ul></div></div></div>
-  <div class="legend"><span><i style="background:var(--ok)"></i>Live</span><span><i style="background:var(--c)"></i>In progress</span><span><i style="background:var(--v)"></i>Planned</span><span><i style="background:var(--dim)"></i>Exploring</span></div>
-</div></section>
-
-<section class="s" id="whitepaper"><div class="wrap">
-  <div class="wpcard glass">
-    <div class="wpc-head">
-      <div><h2 class="sec" style="font-size:clamp(24px,4vw,34px)">Whitepaper</h2><p class="sub" style="margin-top:8px">Version 1.2, November 2026. Ten short sections, about 8 pages.</p></div>
-      <div class="links-row"><button class="btn pri" data-open="">Read online</button><a class="btn sec" href="whitepaper.pdf" target="_blank" rel="noopener" download>Download PDF</a></div>
-    </div>
-    <div class="wpc-grid">
-      <button class="kp" data-open="wp-solution"><small>What it is</small><b>A non-custodial cleaner</b><span>Closes empty token accounts and returns the locked SOL to you.</span></button>
-      <button class="kp" data-open="wp-how"><small>How it works</small><b>Scan, simulate, sign</b><span>Every transaction is checked before your wallet is asked to approve it.</span></button>
-      <button class="kp" data-open="wp-security"><small>How it stays safe</small><b>No custody, one signer</b><span>Standard programs only, and a Verify panel to compare with your wallet.</span></button>
-      <button class="kp" data-open="wp-transparency"><small>How it is counted</small><b>Real-time metrics</b><span>Counters follow the network live, straight from public transactions.</span></button>
-    </div>
-  </div>
-</div></section>
-
-<section class="s" id="dev"><div class="wrap">
-  <h2 class="sec">Embed, API and changelog</h2>
-  <p class="sub">Show the live counter on your own site, read the public stats, and follow what changed.</p>
-  <div class="vgrid">
-    <div class="glass vcard"><h3>Live counter widget</h3><p class="muted" style="font-size:14px;margin:6px 0">Drop this on any page.</p>
-      <div class="addr" id="embedCode"></div>
-      <div class="links-row" style="margin-top:12px"><button class="btn sec sm" id="cpEmbed" type="button">Copy code</button><a class="btn sec sm" href="widget.html" target="_blank" rel="noopener">Preview</a></div>
-      <h3 style="margin-top:22px">Public stats JSON</h3><p class="muted" style="font-size:14px;margin:6px 0">Read-only, no key needed.</p>
-      <div class="addr" id="jsonUrl"></div>
-      <div class="links-row" style="margin-top:12px"><button class="btn sec sm" id="cpJson" type="button">Copy URL</button><a class="btn sec sm" href="stats.json" target="_blank" rel="noopener">Open</a></div></div>
-    <div class="glass vcard"><h3>Changelog</h3><div class="cl">
-      <div class="clr"><div class="d"><b>v1.3</b><small>Nov 2026</small></div><ul><li>New Recover tool (beta): inactive stake accounts, wrapped SOL, program buffers</li></ul></div>
-      <div class="clr"><div class="d"><b>v1.2</b><small>Nov 2026</small></div><ul><li>Real-time counters from a live network feed</li><li>Check any wallet by address, read-only</li><li>Rent calculator</li><li>Simpler pricing, no token needed</li></ul></div>
-      <div class="clr"><div class="d"><b>v1.1</b><small>Nov 2026</small></div><ul><li>Market value and dust hints in Advanced</li><li>Network priority option: Standard or Fast</li><li>Verify panel with every program used</li><li>Embeddable live counter and public stats JSON</li><li>Public changelog</li></ul></div>
-      <div class="clr"><div class="d"><b>v1.0</b><small>Nov 2026</small></div><ul><li>New design with live stats</li><li>Whitepaper and roadmap</li></ul></div>
-      <div class="clr"><div class="d"><b>v0.9</b><small>Nov 2026</small></div><ul><li>Simulation before every signature, explicit compute budget</li><li>Token-2022 withheld fee harvest, unclosable accounts skipped</li></ul></div>
-      <div class="clr"><div class="d"><b>v0.1</b><small>Nov 2026</small></div><ul><li>Wallet cleaner for empty token accounts</li></ul></div>
-    </div></div>
-  </div>
-</div></section>
 
 <section class="s" id="recover-more"><div class="wrap">
   <h2 class="sec">More ways to recover SOL <span class="badge-beta">Beta</span></h2>
@@ -504,6 +123,16 @@ h2.sec{letter-spacing:-.035em}
     <a class="gcard glass" href="/recover"><h3>Stake accounts</h3><p>Withdraw inactive and deactivated stake accounts back to your wallet.</p><span>Open Recover</span></a>
     <a class="gcard glass" href="/recover"><h3>Wrapped SOL</h3><p>Unwrap SOL left in token accounts after swaps.</p><span>Open Recover</span></a>
     <a class="gcard glass" href="/recover"><h3>Program buffers</h3><p>For developers: close leftover deployment buffers and get the deposit back.</p><span>Open Recover</span></a>
+  </div>
+</div></section>
+
+<section class="s" id="explore"><div class="wrap">
+  <h2 class="sec">Trust and transparency</h2>
+  <p class="sub">Read how Scratchly works, check what you sign, and see where the project is going.</p>
+  <div class="gcards">
+    <a class="gcard glass" href="/verify"><h3>Verify what you sign</h3><p>Every program we use, and how to compare it with your wallet prompt.</p><span>Open Verify</span></a>
+    <a class="gcard glass" href="/whitepaper"><h3>Whitepaper</h3><p>How it works, the trust model, the fee and the roadmap.</p><span>Read it</span></a>
+    <a class="gcard glass" href="/roadmap"><h3>Roadmap</h3><p>Five tracks, three horizons: what is live and what comes next.</p><span>See the roadmap</span></a>
   </div>
 </div></section>
 
@@ -531,103 +160,10 @@ h2.sec{letter-spacing:-.035em}
 </div></section>
 </main>
 
-<div class="reader" id="wpReader" hidden role="dialog" aria-modal="true" aria-label="Scratchly whitepaper">
-  <div class="reader-in">
-    <div class="reader-bar"><div><b>Scratchly whitepaper</b><small>Version 1.2 - November 2026</small></div><div class="links-row"><a class="btn sec sm" href="whitepaper.pdf" target="_blank" rel="noopener" download>PDF</a><button class="btn pri sm" id="wpClose">Close</button></div></div>
-    <div class="wp-body"><nav class="toc" id="toc"><a href="#wp-abstract">Abstract</a><a href="#wp-problem">The problem</a><a href="#wp-solution">The solution</a><a href="#wp-how">How it works</a><a href="#wp-security">Security and trust model</a><a href="#wp-fees">Fee</a><a href="#wp-transparency">Transparency and metrics</a><a href="#wp-roadmap">Roadmap</a><a href="#wp-risks">Risks</a><a href="#wp-disclaimer">Disclaimer</a></nav><article class="doc"><h3 id="wp-abstract">Abstract</h3>
-<p>Scratchly is a non-custodial utility for Solana wallets. It finds empty token accounts, closes them, and returns the SOL deposit locked inside to the wallet owner. A flat fee of <b data-k="fee">5%</b>, taken only from the SOL that is released, funds the product. There are no tokens, tiers, or lock-ups to understand.</p>
-<p>This paper describes the problem, the mechanism, the trust model, the fee, how the numbers on the site are produced, and the roadmap. It is written to be checked: every claim about how the product behaves can be verified on-chain or in the open transaction flow of the app.</p>
-
-<h3 id="wp-problem">The problem</h3>
-<p>Every token account on Solana holds a rent-exempt deposit of about <b>0.00203928 SOL</b>. An account is created whenever a wallet receives a new token: a swap, an airdrop, a memecoin purchase. Selling the full balance does not close the account, so the deposit stays locked. Active wallets accumulate dozens or hundreds of these accounts. One hundred empty accounts lock roughly 0.204 SOL.</p>
-<ul>
-<li><b>It is invisible.</b> Most wallets do not show empty accounts, so users do not know the SOL is there.</li>
-<li><b>It is tedious.</b> Closing accounts one by one inside a wallet takes many taps and confirmations.</li>
-<li><b>It is getting more complex.</b> Token-2022 accounts can carry extensions. An account that holds withheld transfer fees cannot be closed until those fees are harvested, and manual attempts fail with obscure error codes.</li>
-<li><b>Trust is a barrier.</b> Cleaning tools ask users to sign transactions they cannot easily inspect, and wallets increasingly warn about unfamiliar sites.</li>
-</ul>
-
-<h3 id="wp-solution">The solution</h3>
-<p>Scratchly reads the connected wallet, lists what can be reclaimed, builds the transactions, and shows one plain summary before anything is signed: SOL returned, fee, and what the user receives. The rent returns to the owner's wallet inside the same transaction that pays the fee. There is no deposit, no account, and no custody.</p>
-<p>The product has four parts. <b>Quick clean</b> closes empty accounts and is the default. <b>Advanced</b> lets the user burn tokens they no longer want and close those accounts too. Nothing in Advanced is selected by default, and burning requires an explicit confirmation. Where a market price exists, Advanced shows the value next to each token and can pre-select likely dust, so valuable tokens are not burned by mistake. <b>Wallet check</b> lets anyone paste any address and see how much SOL is locked in empty accounts. It is read-only, needs no connection, and signs nothing. <b>Recover</b> (beta) finds SOL in inactive stake accounts, wrapped SOL and leftover program buffers, with the same simulate-first flow. Its fee applies only to the account deposit, never to staked or wrapped SOL.</p>
-
-<h3 id="wp-how">How it works</h3>
-<ol>
-<li><b>Connect.</b> The app receives only the public address of the wallet.</li>
-<li><b>Scan.</b> It queries all token accounts owned by the address under both the classic Token program and Token-2022. Accounts are sorted into empty, holding a balance, or frozen. Frozen accounts are never touched. Token-2022 accounts with withheld transfer fees are flagged.</li>
-<li><b>Plan.</b> Closures are grouped into transactions of up to 18 closes (up to 7 when burning). The fee is calculated per transaction from the SOL being released.</li>
-<li><b>Simulate.</b> Every transaction is simulated against the network before the wallet is asked to sign. If one account cannot be closed, it is dropped automatically and the rest continue. The result sets an explicit compute budget.</li>
-<li><b>Sign.</b> The only signer is the user's wallet. Each transaction is a separate prompt, so every approval matches what the user sees on screen. An optional Fast setting adds a small priority fee for busy network hours.</li>
-<li><b>Send and confirm.</b> The signed transaction goes to the network with preflight checks on. The app shows the transaction links.</li>
-<li><b>Record.</b> Public statistics are derived from the on-chain transactions that involve the fee wallet.</li>
-</ol>
-<h4>What a transaction contains</h4>
-<ul>
-<li><code>CloseAccount</code> with the owner as the destination of the released SOL.</li>
-<li>Optionally <code>Burn</code>, only for tokens the user selected in Advanced.</li>
-<li>Where needed, <code>HarvestWithheldTokensToMint</code> so that a Token-2022 account becomes closable. Anyone can run this instruction.</li>
-<li>A <code>SystemProgram</code> transfer of the displayed fee to the fee wallet.</li>
-<li>Compute budget instructions for the limit and the optional priority fee.</li>
-</ul>
-
-<h3 id="wp-security">Security and trust model</h3>
-<p>Scratchly is non-custodial. It has no access to private keys or seed phrases and cannot move funds without a signature from the owner. The instructions above are the complete list of what the app can ask a wallet to do, and the site lists every program involved in its Verify section.</p>
-<h4>What users should check</h4>
-<ul>
-<li>Open the app only from <b>app.scratchly.cfd</b>.</li>
-<li>Compare the wallet prompt with the on-screen summary before approving.</li>
-<li>Use a wallet with transaction simulation turned on.</li>
-</ul>
-<h4>Known limits</h4>
-<ul>
-<li><b>There is no smart contract.</b> The app composes standard instructions of existing programs. This keeps the attack surface small, and it also means the fee is applied by the front end rather than enforced by a contract.</li>
-<li><b>Front-end integrity matters.</b> The site is static and its source is versioned. Users who want more certainty can verify the instructions in their wallet prompt.</li>
-<li><b>Third-party services</b> supply the RPC connection, the Solana client library, and market data. An outage degrades the experience but cannot move funds.</li>
-<li><b>Wallets may warn</b> about new domains or about transactions that close accounts. We work with wallet teams on review and keep the transaction format as simple and transparent as possible.</li>
-</ul>
-
-<h3 id="wp-fees">Fee</h3>
-<p>Scratchly charges a flat <b data-k="fee">5%</b> of the SOL released by closing accounts. It is never charged on top of the user's balance, it is the same for everyone, and it is shown in the summary before signing. Network fees (about 0.000005 SOL per signature plus a small compute cost) are paid by the user as on any Solana transaction. Wallet check is free.</p>
-<table>
-<tr><th>Item</th><th>Detail</th></tr>
-<tr><td>Fee</td><td class="n" data-k="fee">5%</td></tr>
-<tr><td>Charged on</td><td>Only the SOL released by closed accounts</td></tr>
-<tr><td>Shown</td><td>In the summary before every signature</td></tr>
-<tr><td>Wallet check</td><td>Free, read-only</td></tr>
-</table>
-<h4>Example</h4>
-<p>A wallet with 100 empty token accounts releases 0.203928 SOL. The fee is about 0.0102 SOL and the user receives about 0.1937 SOL.</p>
-<div class="note"><b>Minimum balance rule.</b> A new Solana account must hold at least about 0.00089 SOL. While the fee wallet is below that minimum, a fee smaller than the gap would make the transaction fail, so the app skips the fee for that transaction instead. The user keeps the full amount.</div>
-<h4>Market context</h4>
-<p>Publicly listed fees among comparable rent-recovery tools range from roughly 1% to 20% as of November 2026. A flat fee in the lower-middle of that range, with no tiers to unlock, keeps the offer simple.</p>
-
-<h3 id="wp-transparency">Transparency and metrics</h3>
-<p>The fee wallet address is public, and the site lists the programs it uses. The counters on the site (SOL reclaimed, accounts closed, wallets cleaned, recent cleans) are real-time. Your browser listens to the network for new Scratchly transactions and adds them as they are confirmed. Underneath, an automated job writes a baseline from public transactions every few minutes, so the counters stay correct for new visitors.</p>
-<p>The counters are informational. Because anyone can create a transaction that touches the fee wallet, they should be read as an indicator, not as an audited figure. The dollar value of SOL comes from public market data. A public stats file and an embeddable widget are available for anyone who wants to show the numbers elsewhere.</p>
-
-<h3 id="wp-roadmap">Roadmap</h3>
-<p>The roadmap is organised in tracks (product, wallet health, security, community, ecosystem) and in three horizons: <b>Now</b>, <b>Next</b>, and <b>Later</b>. It is a statement of direction, not a promise of dates. The detailed roadmap is in the Roadmap section of the site.</p>
-
-<h3 id="wp-risks">Risks</h3>
-<ul>
-<li><b>Market risk.</b> The price of SOL moves, and so does the dollar value of what is reclaimed.</li>
-<li><b>Technical risk.</b> Software can contain bugs. RPC providers, wallets, or the network can have outages or change behaviour.</li>
-<li><b>Wallet warnings.</b> New sites may be flagged by wallets until reviewed.</li>
-<li><b>Irreversibility.</b> Burning tokens cannot be undone. A closed account can be created again, and its deposit is paid again when a token is received.</li>
-<li><b>Regulatory risk.</b> Rules for crypto assets differ by country. Users are responsible for their own compliance and taxes.</li>
-<li><b>Dependency risk.</b> The product relies on third-party infrastructure.</li>
-</ul>
-
-<h3 id="wp-disclaimer">Disclaimer</h3>
-<p>This document is for information only. It is not financial, legal, or tax advice, and it is not an offer or solicitation to buy or sell any asset. Statements about the future describe intentions and may change. Use Scratchly at your own risk and review every transaction in your wallet before approving.</p>
-</article></div>
-  </div>
-</div>
-
 <footer><div class="wrap">
   <div class="brand"><img src="logo.png" alt="" style="width:26px;height:26px;border-radius:50%">scratchly</div>
   <div class="links-row" id="socials" style="margin:6px 0 14px"></div>
-  <p style="margin-bottom:10px"><a href="/guides">Guides</a> &nbsp; <a href="#verify">Verify</a> &nbsp; <a href="#whitepaper">Whitepaper</a> &nbsp; <a href="#roadmap">Roadmap</a></p>
+  <p style="margin-bottom:10px"><a href="/guides">Guides</a> &nbsp; <a href="/verify">Verify</a> &nbsp; <a href="/whitepaper">Whitepaper</a> &nbsp; <a href="/roadmap">Roadmap</a></p>
   <p>Scratchly is a utility tool. Use at your own risk and check every transaction in your wallet. Nothing here is financial advice.</p>
 </div></footer>
 
@@ -732,23 +268,7 @@ function initStatic(){
   const so = []; if (CFG.X_URL) so.push('<a class="btn sec sm" target="_blank" rel="noopener" href="' + CFG.X_URL + '">X / Twitter</a>'); if (CFG.TELEGRAM_URL) so.push('<a class="btn sec sm" target="_blank" rel="noopener" href="' + CFG.TELEGRAM_URL + '">Telegram</a>');
   $("socials").innerHTML = so.join(""); if (!so.length) $("socials").hidden = true;
   fillKeys(); calc(); $("calcN").oninput = calc;
-  // whitepaper olvasonezet
-  const rd = $("wpReader");
-  function openReader(id){
-    rd.hidden = false; document.body.style.overflow = "hidden"; rd.scrollTop = 0;
-    if (id){ const el = document.getElementById(id); if (el) setTimeout(() => { rd.scrollTop = el.offsetTop - 70; }, 30); }
-  }
-  function closeReader(){ rd.hidden = true; document.body.style.overflow = ""; }
-  document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openReader(b.dataset.open));
-  $("wpClose").onclick = closeReader;
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !rd.hidden) closeReader(); });
-  document.querySelectorAll("#toc a").forEach(a => a.onclick = e => { e.preventDefault(); const el = document.getElementById(a.getAttribute("href").slice(1)); if (el) rd.scrollTo({top: el.offsetTop - 70, behavior: "smooth"}); });
-  if (location.hash === "#whitepaper-read") openReader();
-  if ("IntersectionObserver" in window){
-    const links = [...document.querySelectorAll("#toc a")];
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {root:rd, rootMargin:"-10% 0px -75% 0px"});
-    document.querySelectorAll(".doc h3").forEach(h => io.observe(h));
-  }
+
 }
 
 /* ---------- SOL ar (csak a dollarertekhez) ---------- */
@@ -1059,8 +579,9 @@ function showDone(got, sigs, fails, skipped){
 }
 
 
+function signOut(){ try { provider && provider.disconnect && provider.disconnect(); } catch(e){} document.cookie = "scr_s=; path=/; max-age=0" + (/scratchly\.cfd$/.test(location.hostname) ? "; domain=.scratchly.cfd" : ""); location.href = "https://scratchly.cfd/"; }
 /* ---------- wire up ---------- */
-initStatic(); initVerify(); loadSolPrice(); loadStats(true);
+initStatic(); loadSolPrice(); loadStats(true);
 setInterval(() => { if (!document.hidden) loadStats(false); }, 60000);
 setInterval(() => { if (!document.hidden) catchUp(); }, 25000);
 setInterval(() => { if (!document.hidden) renderStats(); }, 20000);
@@ -1072,7 +593,7 @@ $("btnClean").onclick = clean;
 $("ack").onchange = refresh;
 $("btnRescan").onclick = scan;
 $("btnAgain").onclick = scan;
-$("btnDisc").onclick = () => { try { provider && provider.disconnect && provider.disconnect(); } catch(e){} resetAll(); $("chkMine").hidden = true; };
+$("btnDisc").onclick = signOut;
 $("prio0").onclick = () => setPrio(0); $("prio1").onclick = () => setPrio(1);
 $("btnDust").onclick = () => {
   document.querySelectorAll("#burnList input").forEach(c => { const x = withBal[+c.dataset.i]; c.checked = !!x && x.value != null && x.value < 0.01; });
@@ -1098,5 +619,5 @@ connect(true); // korabban jovahagyott wallet eseten csendben csatlakozik
   window.__scratchlyStart();
 })();
 </script>
-</body>
+<script>(function(){var b=document.getElementById("themeBtn");if(!b)return;b.onclick=function(){var t=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("scr_theme",t)}catch(e){}}})();</script></body>
 </html>

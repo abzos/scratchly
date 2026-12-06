@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script>try{var t=localStorage.getItem("scr_theme")||"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whitepaper: How Scratchly Works, Fees and Trust | Scratchly</title><meta name="description" content="The Scratchly whitepaper: the problem, the mechanism, the trust model, the flat fee, real-time metrics and the roadmap.">
+<link rel="canonical" href="https://app.scratchly.cfd/whitepaper"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#09090D">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Scratchly"><meta property="og:title" content="Whitepaper: How Scratchly Works, Fees and Trust | Scratchly"><meta property="og:description" content="The Scratchly whitepaper: the problem, the mechanism, the trust model, the flat fee, real-time metrics and the roadmap."><meta property="og:url" content="https://app.scratchly.cfd/whitepaper"><meta property="og:image" content="https://app.scratchly.cfd/og.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Whitepaper: How Scratchly Works, Fees and Trust | Scratchly", "description": "The Scratchly whitepaper: the problem, the mechanism, the trust model, the flat fee, real-time metrics and the roadmap.", "url": "https://app.scratchly.cfd/whitepaper"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Scratchly", "item": "https://app.scratchly.cfd/"}, {"@type": "ListItem", "position": 2, "name": "Whitepaper", "item": "https://app.scratchly.cfd/whitepaper"}]}</script>
+</head><body><div class="bg"></div><header class="nav"><div class="wrap"><a class="brand" href="/"><img src="/logo.png" alt="Scratchly logo" width="32" height="32">scratchly</a><div class="hright"><button class="tbtn" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg></button><a class="btn pri sm" href="/">Open the app</a></div></div><div class="tabsbar"><div class="wrap"><nav class="tabs" aria-label="Main"><a class="tab" href="/">Cleaner</a><a class="tab" href="/recover">Recover<i class="tb">Beta</i></a><a class="tab" href="/#check">Check</a><a class="tab" href="/guides">Guides</a><a class="tab" href="/verify">Verify</a><a class="tab" href="/roadmap">Roadmap</a><a class="tab on" href="/whitepaper" aria-current="page">Whitepaper</a></nav></div></div></header>
+<main class="wrap guide wide"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Scratchly</a> / <span>Whitepaper</span></nav>
+<h1>Whitepaper</h1><p class="lede">How Scratchly works, what it costs, the trust model, and where the project is going. Version 1.4, November 2026.</p><div class="links-row" style="margin-top:14px"><a class="btn pri sm" href="/whitepaper.pdf" download>Download PDF</a></div><nav class="toc" id="toc"><a href="#wp-abstract">Abstract</a><a href="#wp-problem">The problem</a><a href="#wp-solution">The solution</a><a href="#wp-how">How it works</a><a href="#wp-security">Security and trust model</a><a href="#wp-fees">Fee</a><a href="#wp-transparency">Transparency and metrics</a><a href="#wp-roadmap">Roadmap</a><a href="#wp-risks">Risks</a><a href="#wp-disclaimer">Disclaimer</a></nav><article class="doc"><h3 id="wp-abstract">Abstract</h3>
+<p>Scratchly is a non-custodial utility for Solana wallets. It finds empty token accounts, closes them, and returns the SOL deposit locked inside to the wallet owner. A flat fee of <b data-k="fee">5%</b>, taken only from the SOL that is released, funds the product. There are no tokens, tiers, or lock-ups to understand.</p>
+<p>This paper describes the problem, the mechanism, the trust model, the fee, how the numbers on the site are produced, and the roadmap. It is written to be checked: every claim about how the product behaves can be verified on-chain or in the open transaction flow of the app.</p>
+
+<h3 id="wp-problem">The problem</h3>
+<p>Every token account on Solana holds a rent-exempt deposit of about <b>0.00203928 SOL</b>. An account is created whenever a wallet receives a new token: a swap, an airdrop, a memecoin purchase. Selling the full balance does not close the account, so the deposit stays locked. Active wallets accumulate dozens or hundreds of these accounts. One hundred empty accounts lock roughly 0.204 SOL.</p>
+<ul>
+<li><b>It is invisible.</b> Most wallets do not show empty accounts, so users do not know the SOL is there.</li>
+<li><b>It is tedious.</b> Closing accounts one by one inside a wallet takes many taps and confirmations.</li>
+<li><b>It is getting more complex.</b> Token-2022 accounts can carry extensions. An account that holds withheld transfer fees cannot be closed until those fees are harvested, and manual attempts fail with obscure error codes.</li>
+<li><b>Trust is a barrier.</b> Cleaning tools ask users to sign transactions they cannot easily inspect, and wallets increasingly warn about unfamiliar sites.</li>
+</ul>
+
+<h3 id="wp-solution">The solution</h3>
+<p>Scratchly reads the connected wallet, lists what can be reclaimed, builds the transactions, and shows one plain summary before anything is signed: SOL returned, fee, and what the user receives. The rent returns to the owner's wallet inside the same transaction that pays the fee. There is no deposit, no account, and no custody.</p>
+<p>The product has four parts. <b>Quick clean</b> closes empty accounts and is the default. <b>Advanced</b> lets the user burn tokens they no longer want and close those accounts too. Nothing in Advanced is selected by default, and burning requires an explicit confirmation. Where a market price exists, Advanced shows the value next to each token and can pre-select likely dust, so valuable tokens are not burned by mistake. <b>Wallet check</b> lets anyone paste any address and see how much SOL is locked in empty accounts. It is read-only, needs no connection, and signs nothing. <b>Recover</b> (beta) finds SOL in inactive stake accounts, wrapped SOL and leftover program buffers, with the same simulate-first flow. Its fee applies only to the account deposit, never to staked or wrapped SOL.</p>
+
+<h3 id="wp-how">How it works</h3>
+<ol>
+<li><b>Connect.</b> The app receives only the public address of the wallet.</li>
+<li><b>Scan.</b> It queries all token accounts owned by the address under both the classic Token program and Token-2022. Accounts are sorted into empty, holding a balance, or frozen. Frozen accounts are never touched. Token-2022 accounts with withheld transfer fees are flagged.</li>
+<li><b>Plan.</b> Closures are grouped into transactions of up to 18 closes (up to 7 when burning). The fee is calculated per transaction from the SOL being released.</li>
+<li><b>Simulate.</b> Every transaction is simulated against the network before the wallet is asked to sign. If one account cannot be closed, it is dropped automatically and the rest continue. The result sets an explicit compute budget.</li>
+<li><b>Sign.</b> The only signer is the user's wallet. Each transaction is a separate prompt, so every approval matches what the user sees on screen. An optional Fast setting adds a small priority fee for busy network hours.</li>
+<li><b>Send and confirm.</b> The signed transaction goes to the network with preflight checks on. The app shows the transaction links.</li>
+<li><b>Record.</b> Public statistics are derived from the on-chain transactions that involve the fee wallet.</li>
+</ol>
+<h4>What a transaction contains</h4>
+<ul>
+<li><code>CloseAccount</code> with the owner as the destination of the released SOL.</li>
+<li>Optionally <code>Burn</code>, only for tokens the user selected in Advanced.</li>
+<li>Where needed, <code>HarvestWithheldTokensToMint</code> so that a Token-2022 account becomes closable. Anyone can run this instruction.</li>
+<li>A <code>SystemProgram</code> transfer of the displayed fee to the fee wallet.</li>
+<li>Compute budget instructions for the limit and the optional priority fee.</li>
+</ul>
+
+<h3 id="wp-security">Security and trust model</h3>
+<p>Scratchly is non-custodial. It has no access to private keys or seed phrases and cannot move funds without a signature from the owner. The instructions above are the complete list of what the app can ask a wallet to do, and the site lists every program involved in its Verify section.</p>
+<h4>What users should check</h4>
+<ul>
+<li>Open the app only from <b>app.scratchly.cfd</b>.</li>
+<li>Compare the wallet prompt with the on-screen summary before approving.</li>
+<li>Use a wallet with transaction simulation turned on.</li>
+</ul>
+<h4>Known limits</h4>
+<ul>
+<li><b>There is no smart contract.</b> The app composes standard instructions of existing programs. This keeps the attack surface small, and it also means the fee is applied by the front end rather than enforced by a contract.</li>
+<li><b>Front-end integrity matters.</b> The site is static and its source is versioned. Users who want more certainty can verify the instructions in their wallet prompt.</li>
+<li><b>Third-party services</b> supply the RPC connection, the Solana client library, and market data. An outage degrades the experience but cannot move funds.</li>
+<li><b>Wallets may warn</b> about new domains or about transactions that close accounts. We work with wallet teams on review and keep the transaction format as simple and transparent as possible.</li>
+</ul>
+
+<h3 id="wp-fees">Fee</h3>
+<p>Scratchly charges a flat <b data-k="fee">5%</b> of the SOL released by closing accounts. It is never charged on top of the user's balance, it is the same for everyone, and it is shown in the summary before signing. Network fees (about 0.000005 SOL per signature plus a small compute cost) are paid by the user as on any Solana transaction. Wallet check is free.</p>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Fee</td><td class="n" data-k="fee">5%</td></tr>
+<tr><td>Charged on</td><td>Only the SOL released by closed accounts</td></tr>
+<tr><td>Shown</td><td>In the summary before every signature</td></tr>
+<tr><td>Wallet check</td><td>Free, read-only</td></tr>
+</table>
+<h4>Example</h4>
+<p>A wallet with 100 empty token accounts releases 0.203928 SOL. The fee is about 0.0102 SOL and the user receives about 0.1937 SOL.</p>
+<div class="note"><b>Minimum balance rule.</b> A new Solana account must hold at least about 0.00089 SOL. While the fee wallet is below that minimum, a fee smaller than the gap would make the transaction fail, so the app skips the fee for that transaction instead. The user keeps the full amount.</div>
+<h4>Market context</h4>
+<p>Publicly listed fees among comparable rent-recovery tools range from roughly 1% to 20% as of November 2026. A flat fee in the lower-middle of that range, with no tiers to unlock, keeps the offer simple.</p>
+
+<h3 id="wp-transparency">Transparency and metrics</h3>
+<p>The fee wallet address is public, and the site lists the programs it uses. The counters on the site (SOL reclaimed, accounts closed, wallets cleaned, recent cleans) are real-time. Your browser listens to the network for new Scratchly transactions and adds them as they are confirmed. Underneath, an automated job writes a baseline from public transactions every few minutes, so the counters stay correct for new visitors.</p>
+<p>The counters are informational. Because anyone can create a transaction that touches the fee wallet, they should be read as an indicator, not as an audited figure. The dollar value of SOL comes from public market data. A public stats file and an embeddable widget are available for anyone who wants to show the numbers elsewhere.</p>
+
+<h3 id="wp-roadmap">Roadmap</h3>
+<p>The roadmap is organised in tracks (product, wallet health, security, community, ecosystem) and in three horizons: <b>Now</b>, <b>Next</b>, and <b>Later</b>. It is a statement of direction, not a promise of dates. The detailed roadmap is in the Roadmap section of the site.</p>
+
+<h3 id="wp-risks">Risks</h3>
+<ul>
+<li><b>Market risk.</b> The price of SOL moves, and so does the dollar value of what is reclaimed.</li>
+<li><b>Technical risk.</b> Software can contain bugs. RPC providers, wallets, or the network can have outages or change behaviour.</li>
+<li><b>Wallet warnings.</b> New sites may be flagged by wallets until reviewed.</li>
+<li><b>Irreversibility.</b> Burning tokens cannot be undone. A closed account can be created again, and its deposit is paid again when a token is received.</li>
+<li><b>Regulatory risk.</b> Rules for crypto assets differ by country. Users are responsible for their own compliance and taxes.</li>
+<li><b>Dependency risk.</b> The product relies on third-party infrastructure.</li>
+</ul>
+
+<h3 id="wp-disclaimer">Disclaimer</h3>
+<p>This document is for information only. It is not financial, legal, or tax advice, and it is not an offer or solicitation to buy or sell any asset. Statements about the future describe intentions and may change. Use Scratchly at your own risk and review every transaction in your wallet before approving.</p>
+</article>
+</main>
+<footer><div class="wrap"><div class="brand"><img src="/logo.png" alt="" width="26" height="26" style="border-radius:50%">scratchly</div><p><a href="/">Cleaner</a> &nbsp; <a href="/recover">Recover</a> &nbsp; <a href="/guides">Guides</a> &nbsp; <a href="/verify">Verify</a> &nbsp; <a href="/whitepaper">Whitepaper</a> &nbsp; <a href="/roadmap">Roadmap</a></p><p style="margin-top:10px">Scratchly is a utility tool. Use at your own risk and check every transaction in your wallet. Nothing here is financial advice.</p></div></footer>
+<script>(function(){var b=document.getElementById("themeBtn");if(!b)return;b.onclick=function(){var t=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("scr_theme",t)}catch(e){}}})();</script></body></html>

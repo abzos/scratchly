@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script>try{var t=localStorage.getItem("scr_theme")||"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verify What You Sign: Programs and Fee Wallet | Scratchly</title><meta name="description" content="See every Solana program Scratchly uses, the fee wallet, and how to compare them with your wallet prompt before you sign.">
+<link rel="canonical" href="https://app.scratchly.cfd/verify"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#09090D">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Scratchly"><meta property="og:title" content="Verify What You Sign: Programs and Fee Wallet | Scratchly"><meta property="og:description" content="See every Solana program Scratchly uses, the fee wallet, and how to compare them with your wallet prompt before you sign."><meta property="og:url" content="https://app.scratchly.cfd/verify"><meta property="og:image" content="https://app.scratchly.cfd/og.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Verify What You Sign: Programs and Fee Wallet | Scratchly", "description": "See every Solana program Scratchly uses, the fee wallet, and how to compare them with your wallet prompt before you sign.", "url": "https://app.scratchly.cfd/verify"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Scratchly", "item": "https://app.scratchly.cfd/"}, {"@type": "ListItem", "position": 2, "name": "Verify", "item": "https://app.scratchly.cfd/verify"}]}</script>
+</head><body><div class="bg"></div><header class="nav"><div class="wrap"><a class="brand" href="/"><img src="/logo.png" alt="Scratchly logo" width="32" height="32">scratchly</a><div class="hright"><button class="tbtn" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg></button><a class="btn pri sm" href="/">Open the app</a></div></div><div class="tabsbar"><div class="wrap"><nav class="tabs" aria-label="Main"><a class="tab" href="/">Cleaner</a><a class="tab" href="/recover">Recover<i class="tb">Beta</i></a><a class="tab" href="/#check">Check</a><a class="tab" href="/guides">Guides</a><a class="tab on" href="/verify" aria-current="page">Verify</a><a class="tab" href="/roadmap">Roadmap</a><a class="tab" href="/whitepaper">Whitepaper</a></nav></div></div></header>
+<main class="wrap guide"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Scratchly</a> / <span>Verify</span></nav>
+
+  <h1>Verify what you sign</h1>
+  <p class="lede">Scratchly only ever uses a small set of standard Solana programs. Compare them with your wallet prompt before you approve.</p>
+  <div class="vgrid">
+    <div class="glass vcard"><h3>Programs used</h3><div id="progList"></div></div>
+    <div class="glass vcard"><h3>Check it in four steps</h3>
+      <ol class="vsteps">
+        <li>Make sure the address bar says <b>app.scratchly.cfd</b>.</li>
+        <li>In your wallet prompt, check that every instruction belongs to the programs on the left.</li>
+        <li>Check that the only SOL transfer goes to the fee wallet below, and that it matches the fee shown in the summary.</li>
+        <li>If anything else appears, reject the request.</li>
+      </ol>
+      <div class="muted" style="font-size:13px;margin-top:14px">Fee wallet</div>
+      <div class="addr" id="feeAddr2"></div>
+      <div class="links-row" style="margin-top:12px" id="srcLink"><a class="btn sec sm" href="/whitepaper#wp-security">Read the security model</a></div>
+    </div>
+  </div>
+
+  <h2>Embed, API and changelog</h2>
+  <p class="sub">Show the live counter on your own site, read the public stats, and follow what changed.</p>
+  <div class="vgrid">
+    <div class="glass vcard"><h3>Live counter widget</h3><p class="muted" style="font-size:14px;margin:6px 0">Drop this on any page.</p>
+      <div class="addr" id="embedCode"></div>
+      <div class="links-row" style="margin-top:12px"><button class="btn sec sm" id="cpEmbed" type="button">Copy code</button><a class="btn sec sm" href="widget.html" target="_blank" rel="noopener">Preview</a></div>
+      <h3 style="margin-top:22px">Public stats JSON</h3><p class="muted" style="font-size:14px;margin:6px 0">Read-only, no key needed.</p>
+      <div class="addr" id="jsonUrl"></div>
+      <div class="links-row" style="margin-top:12px"><button class="btn sec sm" id="cpJson" type="button">Copy URL</button><a class="btn sec sm" href="stats.json" target="_blank" rel="noopener">Open</a></div></div>
+    <div class="glass vcard"><h3>Changelog</h3><div class="cl">
+      <div class="clr"><div class="d"><b>v1.4</b><small>Nov 2026</small></div><ul><li>New look with a light and a dark theme</li><li>Sign-in page, tools open after sign-in</li><li>Verify, Whitepaper and Roadmap are public pages</li><li>Lookup tables in Recover (beta)</li></ul></div>
+      <div class="clr"><div class="d"><b>v1.3</b><small>Nov 2026</small></div><ul><li>New Recover tool (beta): inactive stake accounts, wrapped SOL, program buffers</li></ul></div>
+      <div class="clr"><div class="d"><b>v1.2</b><small>Nov 2026</small></div><ul><li>Real-time counters from a live network feed</li><li>Check any wallet by address, read-only</li><li>Rent calculator</li><li>Simpler pricing, no token needed</li></ul></div>
+      <div class="clr"><div class="d"><b>v1.1</b><small>Nov 2026</small></div><ul><li>Market value and dust hints in Advanced</li><li>Network priority option: Standard or Fast</li><li>Verify panel with every program used</li><li>Embeddable live counter and public stats JSON</li><li>Public changelog</li></ul></div>
+      <div class="clr"><div class="d"><b>v1.0</b><small>Nov 2026</small></div><ul><li>New design with live stats</li><li>Whitepaper and roadmap</li></ul></div>
+      <div class="clr"><div class="d"><b>v0.9</b><small>Nov 2026</small></div><ul><li>Simulation before every signature, explicit compute budget</li><li>Token-2022 withheld fee harvest, unclosable accounts skipped</li></ul></div>
+      <div class="clr"><div class="d"><b>v0.1</b><small>Nov 2026</small></div><ul><li>Wallet cleaner for empty token accounts</li></ul></div>
+    </div></div>
+  </div>
+
+</main>
+<footer><div class="wrap"><div class="brand"><img src="/logo.png" alt="" width="26" height="26" style="border-radius:50%">scratchly</div><p><a href="/">Cleaner</a> &nbsp; <a href="/recover">Recover</a> &nbsp; <a href="/guides">Guides</a> &nbsp; <a href="/verify">Verify</a> &nbsp; <a href="/whitepaper">Whitepaper</a> &nbsp; <a href="/roadmap">Roadmap</a></p><p style="margin-top:10px">Scratchly is a utility tool. Use at your own risk and check every transaction in your wallet. Nothing here is financial advice.</p></div></footer>
+<script src="/config.js"></script><script>
+(function(){
+const C = window.SCRATCHLY_CONFIG || {}, $ = id => document.getElementById(id);
+const P = [{n:"Token Program", a:"TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", u:"Closes empty accounts and burns tokens you select."},
+ {n:"Token-2022 Program", a:"TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", u:"The same for Token-2022 accounts, plus harvesting withheld fees."},
+ {n:"System Program", a:"11111111111111111111111111111111", u:"One SOL transfer: the fee, sent to the fee wallet."},
+ {n:"Compute Budget", a:"ComputeBudget111111111111111111111111111111", u:"Sets the compute limit and the optional priority fee."},
+ {n:"Stake Program", a:"Stake11111111111111111111111111111111111111", u:"Recover tool: withdraws inactive stake accounts you control."},
+ {n:"Upgradeable Loader", a:"BPFLoaderUpgradeab1e11111111111111111111111", u:"Recover tool: closes program buffers you control."},
+ {n:"Address Lookup Table", a:"AddressLookupTab1e1111111111111111111111111", u:"Recover tool: deactivates and closes lookup tables you control."}];
+const cp = (s, b) => { navigator.clipboard && navigator.clipboard.writeText(s); if (b){ const o = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = o, 1400); } };
+$("progList").innerHTML = P.map(p => '<div class="prog"><div><b>' + p.n + '</b><small>' + p.u + '</small></div><code>' + p.a + '</code><button class="btn sec sm" type="button" data-copy="' + p.a + '">Copy</button></div>').join("");
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => cp(b.dataset.copy, b));
+$("feeAddr2").textContent = C.FEE_WALLET || "";
+if (C.REPO_URL) $("srcLink").insertAdjacentHTML("afterbegin", '<a class="btn pri sm" target="_blank" rel="noopener" href="' + C.REPO_URL + '">View source code</a>');
+const embed = '<iframe src="' + location.origin + '/widget.html" width="320" height="150" style="border:0;border-radius:16px" loading="lazy"></iframe>';
+$("embedCode").textContent = embed; $("jsonUrl").textContent = location.origin + "/stats.json";
+$("cpEmbed").onclick = () => cp(embed, $("cpEmbed")); $("cpJson").onclick = () => cp(location.origin + "/stats.json", $("cpJson"));
+})();
+</script><script>(function(){var b=document.getElementById("themeBtn");if(!b)return;b.onclick=function(){var t=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("scr_theme",t)}catch(e){}}})();</script></body></html>
